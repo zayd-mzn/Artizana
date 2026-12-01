@@ -1,6 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
+import CraftArt from "@/components/CraftArt";
 import Reassurance from "@/components/shop/Reassurance";
 import CategoryGrid from "@/components/shop/CategoryGrid";
 import AboutTeaser from "@/components/shop/AboutTeaser";
@@ -81,7 +83,14 @@ export default function Home() {
             {posts.map((p) => (
               <li key={p.slug}>
                 <Link href={`/blog/${p.slug}`} className="group block">
-                  <p className="eyebrow text-[0.62rem] text-[var(--ink-soft)]">
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-manganese/5">
+                    {p.image ? (
+                      <Image src={p.image} alt={p.title} fill sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                    ) : (
+                      <CraftArt variant={p.art} colors={p.colors} seed={p.slug.length} title={p.title} className="h-full w-full" />
+                    )}
+                  </div>
+                  <p className="eyebrow mt-5 text-[0.62rem] text-[var(--ink-soft)]">
                     {formatDate(p.date)} · {p.readingMinutes} min
                   </p>
                   <h3 className="mt-3 font-display text-3xl leading-tight group-hover:text-terre">{p.title}</h3>

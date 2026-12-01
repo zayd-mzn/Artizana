@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import PageHeader from "@/components/shop/PageHeader";
 import ProductCard from "@/components/shop/ProductCard";
@@ -28,7 +29,25 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         title={post.title}
         crumbs={[{ label: "Blog", href: "/blog" }, { label: post.title }]}
       />
-      <article className="bg-chaux py-16 text-manganese md:py-24">
+
+      {post.image && (
+        <div className="bg-chaux">
+          <div className="mx-auto max-w-3xl px-[var(--gutter)] pt-10">
+            <div className="relative aspect-[16/7] overflow-hidden rounded-[1.5rem]">
+              <Image
+                src={post.image}
+                alt={post.title}
+                fill
+                sizes="(max-width: 768px) 100vw, 768px"
+                className="object-cover"
+                priority
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      <article className="bg-chaux py-12 text-manganese md:py-16">
         <div className="mx-auto max-w-2xl space-y-6 px-[var(--gutter)] text-lg leading-relaxed text-[var(--ink-soft)]">
           {post.body.map((para, i) =>
             para.startsWith("## ") ? (
@@ -41,6 +60,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
           )}
         </div>
       </article>
+
       {related.length > 0 && (
         <section className="bg-chaux-deep py-16 text-manganese md:py-24">
           <div className="mx-auto max-w-[1500px] px-[var(--gutter)]">

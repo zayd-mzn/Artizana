@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { MessageCircle, Truck, Wallet, RotateCcw } from "lucide-react";
 import CraftArt from "@/components/CraftArt";
@@ -61,15 +62,36 @@ export default async function ProductPage({ params }: PageProps<"/produits/[slug
             {/* visuals: the piece, a detail, and the piece in a room */}
             <div className="grid gap-4 lg:col-span-7">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-manganese/5 sm:aspect-[5/4]">
-                <CraftArt variant={p.art} colors={p.colors} seed={p.id} title={p.name} className="absolute inset-0 h-full w-full" />
+                {p.image ? (
+                  <Image
+                    src={p.image}
+                    alt={p.name}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover"
+                    priority
+                  />
+                ) : (
+                  <CraftArt variant={p.art} colors={p.colors} seed={p.id} title={p.name} className="absolute inset-0 h-full w-full" />
+                )}
                 {p.badge && (
                   <span className="absolute left-5 top-5 rounded-full bg-chaux/90 px-3 py-1 text-xs font-semibold">{p.badge}</span>
                 )}
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <figure className="overflow-hidden rounded-[1.5rem] bg-manganese/5">
-                  <div className="aspect-square">
-                    <CraftArt variant={p.art} colors={[p.colors[1], p.colors[0]]} seed={p.id + 7} title={`${p.name}, détail`} className="h-full w-full scale-150" />
+                  <div className="relative aspect-square">
+                    {p.image ? (
+                      <Image
+                        src={p.image}
+                        alt={`${p.name}, détail`}
+                        fill
+                        sizes="(max-width: 1024px) 50vw, 29vw"
+                        className="scale-150 object-cover"
+                      />
+                    ) : (
+                      <CraftArt variant={p.art} colors={[p.colors[1], p.colors[0]]} seed={p.id + 7} title={`${p.name}, détail`} className="h-full w-full scale-150" />
+                    )}
                   </div>
                   <figcaption className="px-4 py-3 text-xs text-[var(--ink-soft)]">Détail du travail</figcaption>
                 </figure>
@@ -78,14 +100,26 @@ export default async function ProductPage({ params }: PageProps<"/produits/[slug
                     {/* mise en situation: the piece on a lime-washed wall above a floor line */}
                     <div className="absolute inset-x-0 bottom-0 h-1/4 bg-terre/25" />
                     <div className="absolute left-1/2 top-[18%] h-[58%] w-[48%] -translate-x-1/2 overflow-hidden arch-css shadow-[0_20px_40px_-20px_rgba(0,0,0,0.5)]">
-                      <CraftArt variant={p.art} colors={p.colors} seed={p.id} title={`${p.name}, mise en situation`} className="h-full w-full" />
+                      {p.image ? (
+                        <Image
+                          src={p.image}
+                          alt={`${p.name}, mise en situation`}
+                          fill
+                          sizes="(max-width: 1024px) 25vw, 14vw"
+                          className="object-cover"
+                        />
+                      ) : (
+                        <CraftArt variant={p.art} colors={p.colors} seed={p.id} title={`${p.name}, mise en situation`} className="h-full w-full" />
+                      )}
                     </div>
                   </div>
                   <figcaption className="px-4 py-3 text-xs text-[var(--ink-soft)]">Mise en situation</figcaption>
                 </figure>
               </div>
               <p className="text-xs text-[var(--ink-soft)]">
-                Illustrations. Nous vous envoyons des photos de la pièce exacte avant toute commande.
+                {p.image
+                  ? "Photos d'illustration. Nous vous envoyons des photos de la pièce exacte avant toute commande."
+                  : "Illustrations. Nous vous envoyons des photos de la pièce exacte avant toute commande."}
               </p>
             </div>
 

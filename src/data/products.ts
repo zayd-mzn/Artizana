@@ -22,6 +22,8 @@ export interface Product {
   subcategory: string;
   /** longer text for the product page */
   details: string;
+  /** path under /public, e.g. "/images/products/slug.jpeg" */
+  image?: string;
 }
 
 export const categories: { id: Category; label: string; arabic: string }[] = [
@@ -53,6 +55,7 @@ export const products: Product[] = [
     art: "djellaba",
     colors: ["#E6D6BC", "#17120F"],
     badge: "Bestseller",
+    image: "/images/products/djellaba-homme-traditionnelle.jpeg",
   },
   {
     id: 2,
@@ -72,6 +75,7 @@ export const products: Product[] = [
     art: "djellaba",
     colors: ["#1D3B8B", "#D6A243"],
     badge: "Nouveau",
+    image: "/images/products/djellaba-femme-brodee.jpeg",
   },
   {
     id: 3,
@@ -90,6 +94,7 @@ export const products: Product[] = [
     origin: "Fès",
     art: "djellaba",
     colors: ["#B04A2B", "#F4ECDF"],
+    image: "/images/products/djellaba-enfant.jpeg",
   },
   {
     id: 4,
@@ -109,6 +114,7 @@ export const products: Product[] = [
     art: "tapis",
     colors: ["#F4ECDF", "#17120F"],
     badge: "Authentique",
+    image: "/images/products/tapis-beni-ourain.jpeg",
   },
   {
     id: 5,
@@ -128,6 +134,7 @@ export const products: Product[] = [
     art: "kilim",
     colors: ["#B04A2B", "#D6A243"],
     badge: "Fait main",
+    image: "/images/products/tapis-kilim-berbere.jpeg",
   },
   {
     id: 6,
@@ -146,6 +153,7 @@ export const products: Product[] = [
     origin: "Azilal",
     art: "tapis",
     colors: ["#F4ECDF", "#B04A2B"],
+    image: "/images/products/tapis-azilal.jpeg",
   },
   {
     id: 7,
@@ -165,6 +173,7 @@ export const products: Product[] = [
     art: "tagine",
     colors: ["#1D3B8B", "#F4ECDF"],
     badge: "Artisanal",
+    image: "/images/products/tagine-en-ceramique.jpeg",
   },
   {
     id: 8,
@@ -183,6 +192,7 @@ export const products: Product[] = [
     origin: "Safi",
     art: "poterie",
     colors: ["#1D3B8B", "#D6A243"],
+    image: "/images/products/assiette-de-safi.jpeg",
   },
   {
     id: 9,
@@ -202,6 +212,7 @@ export const products: Product[] = [
     art: "poterie",
     colors: ["#17654F", "#0F3F31"],
     badge: "Pièce unique",
+    image: "/images/products/bol-de-tamegroute.jpeg",
   },
   {
     id: 10,
@@ -221,6 +232,7 @@ export const products: Product[] = [
     art: "zellige",
     colors: ["#1D3B8B", "#D6A243"],
     badge: "Sur mesure",
+    image: "/images/products/table-en-zellige.jpeg",
   },
   {
     id: 11,
@@ -239,6 +251,7 @@ export const products: Product[] = [
     origin: "Fès",
     art: "zellige",
     colors: ["#17654F", "#F4ECDF"],
+    image: "/images/products/panneau-khatam.jpeg",
   },
   {
     id: 12,
@@ -258,6 +271,7 @@ export const products: Product[] = [
     art: "dinanderie",
     colors: ["#D6A243", "#17120F"],
     badge: "Dinanderie",
+    image: "/images/products/lanterne-ciselée.jpeg",
   },
   {
     id: 13,
@@ -277,6 +291,7 @@ export const products: Product[] = [
     art: "theiere",
     colors: ["#D6A243", "#1D3B8B"],
     badge: "Coffret",
+    image: "/images/products/service-a-the-marocain.jpeg",
   },
   {
     id: 14,
@@ -295,6 +310,7 @@ export const products: Product[] = [
     origin: "Chouara, Fès",
     art: "cuir",
     colors: ["#D6A243", "#B04A2B"],
+    image: "/images/products/babouches-en-cuir.jpeg",
   },
   {
     id: 15,
@@ -314,6 +330,7 @@ export const products: Product[] = [
     art: "bracelet",
     colors: ["#C9C4BA", "#B04A2B"],
     badge: "Argent 925",
+    image: "/images/products/bracelet-berbere-argent.jpeg",
   },
   {
     id: 16,
@@ -333,6 +350,7 @@ export const products: Product[] = [
     art: "collier",
     colors: ["#D98A1F", "#C9C4BA"],
     badge: "Naturel",
+    image: "/images/products/collier-ambre-traditionnel.jpeg",
   },
   {
     id: 17,
@@ -351,6 +369,7 @@ export const products: Product[] = [
     origin: "Tiznit",
     art: "bijoux",
     colors: ["#C9C4BA", "#17654F"],
+    image: "/images/products/fibule-de-tiznit.jpeg",
   },
 ];
 

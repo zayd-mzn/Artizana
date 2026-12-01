@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { products, shopCategories } from "@/data/products";
 import CraftArt from "../CraftArt";
 
@@ -14,7 +15,17 @@ export default function CategoryGrid() {
           <li key={c.id}>
             <Link href={`/collections/${c.id}`} className="group block overflow-hidden rounded-[1.75rem] bg-chaux">
               <div className="relative aspect-[16/10] overflow-hidden">
-                <CraftArt variant={cover.art} colors={cover.colors} seed={cover.id + 40} title={c.label} className="h-full w-full" />
+                {cover.image ? (
+                  <Image
+                    src={cover.image}
+                    alt={c.label}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                ) : (
+                  <CraftArt variant={cover.art} colors={cover.colors} seed={cover.id + 40} title={c.label} className="h-full w-full" />
+                )}
               </div>
               <div className="p-6">
                 <div className="flex items-baseline justify-between gap-4">

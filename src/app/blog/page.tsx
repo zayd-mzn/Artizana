@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import CraftArt from "@/components/CraftArt";
 import PageHeader from "@/components/shop/PageHeader";
 import { formatDate, posts } from "@/data/posts";
@@ -23,8 +24,18 @@ export default function BlogPage() {
           {posts.map((p) => (
             <li key={p.slug}>
               <Link href={`/blog/${p.slug}`} className="group block">
-                <div className="aspect-[16/10] overflow-hidden rounded-[1.5rem]">
-                  <CraftArt variant={p.art} colors={p.colors} seed={p.slug.length} title={p.title} className="h-full w-full" />
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-manganese/5">
+                  {p.image ? (
+                    <Image
+                      src={p.image}
+                      alt={p.title}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  ) : (
+                    <CraftArt variant={p.art} colors={p.colors} seed={p.slug.length} title={p.title} className="h-full w-full" />
+                  )}
                 </div>
                 <p className="eyebrow mt-5 text-[0.62rem] text-[var(--ink-soft)]">
                   <time dateTime={p.date}>{formatDate(p.date)}</time> · {p.readingMinutes} min de lecture

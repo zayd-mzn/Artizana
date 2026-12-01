@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Product } from "@/data/products";
 import CraftArt from "../CraftArt";
 import { mad } from "./format";
@@ -8,7 +9,17 @@ export default function ProductCard({ product: p }: { product: Product }) {
     <article className="group flex flex-col">
       <Link href={`/produits/${p.slug}`} className="flex flex-col">
         <div className="relative aspect-[4/5] w-full overflow-hidden arch-css bg-manganese/5">
-          <CraftArt variant={p.art} colors={p.colors} seed={p.id} title={p.name} className="h-full w-full" />
+          {p.image ? (
+            <Image
+              src={p.image}
+              alt={p.name}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+          ) : (
+            <CraftArt variant={p.art} colors={p.colors} seed={p.id} title={p.name} className="h-full w-full" />
+          )}
           {p.badge && (
             <span className="absolute bottom-4 left-4 rounded-full bg-chaux/90 px-3 py-1 text-xs font-semibold text-manganese">
               {p.badge}

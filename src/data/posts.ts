@@ -12,6 +12,8 @@ export interface Post {
   body: string[];
   /** product slugs suggested at the end of the article */
   related: string[];
+  /** path under /public, e.g. "/images/products/slug.jpeg" */
+  image?: string;
 }
 
 export const posts: Post[] = [
@@ -35,6 +37,7 @@ export const posts: Post[] = [
       "Un vrai panneau de Fès se construit à partir d'une étoile centrale, la ras al-shabaka, et grandit par symétrie. Les motifs imprimés se répètent sans centre.",
     ],
     related: ["panneau-khatam", "table-en-zellige"],
+    image: "/images/products/panneau-khatam.jpeg",
   },
   {
     slug: "entretenir-un-tapis-berbere",
@@ -56,6 +59,7 @@ export const posts: Post[] = [
       "Confiez-le à un professionnel du tapis fait main. Au Maroc, on le lave encore à l'eau et au savon noir, puis on le sèche au soleil.",
     ],
     related: ["tapis-beni-ourain", "tapis-azilal", "tapis-kilim-berbere"],
+    image: "/images/products/tapis-beni-ourain.jpeg",
   },
   {
     slug: "argent-de-tiznit",
@@ -75,6 +79,7 @@ export const posts: Post[] = [
       "Regardez les gravures de près : elles sont légèrement irrégulières. L'émail et le filigrane sont posés à la main, pièce par pièce.",
     ],
     related: ["fibule-de-tiznit", "bracelet-berbere-argent", "collier-ambre-traditionnel"],
+    image: "/images/products/fibule-de-tiznit.jpeg",
   },
 ];
 
